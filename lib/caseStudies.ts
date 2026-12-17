@@ -1,3 +1,4 @@
+import GrandTour from "@/content/case-studies/grand-tour.mdx";
 import Digicorp from "@/content/case-studies/digicorp.mdx";
 import Diaz from "@/content/case-studies/diaz-brothers.mdx";
 import Matchinmo from "@/content/case-studies/matchinmo.mdx";
@@ -12,6 +13,7 @@ export const caseStudyContentBySlug = {
   matchinmo: Matchinmo,
   octopus: Octopus,
   "tiempo-de-cambio": Tiempo,
+  "grand-tour": GrandTour,
 };
 export type CaseStudySlug = keyof typeof caseStudyContentBySlug;
 export type CaseStudyMetadata = {
@@ -27,6 +29,7 @@ export type CaseStudyMetadata = {
   ownershipLabel: string;
   whyItMatters: string;
   image?: string;
+  imageAlt?: string;
   link?: { label: string; href: string };
 };
 export const caseStudies: CaseStudyMetadata[] = [
@@ -106,6 +109,25 @@ export const caseStudies: CaseStudyMetadata[] = [
     primaryOutcome: "More than 100 users worked with the registration and reporting tools.",
     ownershipLabel: "Database design, mobile clients and dashboards",
     whyItMatters: "Community operations",
+  },
+  {
+    slug: "grand-tour",
+    title: "Grand Tour 1-2-3 · Pokémon Fan Project",
+    audienceTier: "secondary",
+    tags: ["TypeScript", "Canvas", "Playwright"],
+    seoKeywords: ["Grand Tour 1-2-3", "Pokémon fan project", "browser game testing"],
+    date: "2026-12-17",
+    timeline: "Sep 2026 - Present",
+    summary:
+      "How do you keep one team across Kanto, Hoenn and Johto while each region remembers its own story? I explored that question in a private browser RPG.",
+    primaryOutcome:
+      "A shared save keeps the team together across regions. Automated browser tests check where the player returns after a reload.",
+    ownershipLabel: "Game design, AI-assisted development and playtest review",
+    whyItMatters: "Independent project · In development",
+    image: "/images/grand-tour/save-model.svg",
+    imageAlt:
+      "One trainer shares a team and inventory across Kanto, Hoenn and Johto. Each region stores its own location and events.",
+    link: { label: "Project overview on GitHub", href: "https://github.com/carloseav15/grand-tour-showcase" },
   },
 ];
 export function isCaseStudySlug(value: string): value is CaseStudySlug {

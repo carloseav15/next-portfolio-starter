@@ -116,6 +116,18 @@ export default function HomePage() {
       </Container>
       <Section eyebrow="Selected work" title="Software for daily operations" density="compact" tone="muted">
         <WorkGrid />
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6">
+          <div>
+            <p className="editorial-kicker">Independent project · Browser RPG</p>
+            <h3 className="display-heading mt-2 text-2xl">Grand Tour 1-2-3 · Pokémon Fan Project</h3>
+            <p className="mt-2 text-[var(--color-text-soft)]">
+              How one team travels between three regions without losing progress.
+            </p>
+          </div>
+          <ButtonLink href="/case-studies/grand-tour" variant="secondary">
+            Read the engineering case study
+          </ButtonLink>
+        </div>
       </Section>
       {recommendation ? (
         <Section eyebrow="Recommendation" title="Working with Digicorp" density="compact">

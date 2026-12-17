@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 480" width="960" height="480" role="img" aria-labelledby="title desc">
+  <title id="title">One trainer, three regional saves</title>
+  <desc id="desc">Team and inventory travel with the trainer. Kanto, Hoenn and Johto each store their own position and story progress.</desc>
+  <rect width="960" height="480" fill="#101e35"/>
+  <g fill="none" stroke="#78dacc" stroke-width="5">
+    <path d="M480 169V289M180 289V258Q180 233 205 233H755Q780 233 780 258V289"/>
+    <rect x="180" y="36" width="600" height="138" rx="22" fill="#153949"/>
+    <circle cx="480" cy="233" r="10" fill="#78dacc"/>
+  </g>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#f6fbff">
+    <text x="480" y="94" font-size="46" font-weight="bold">Trainer</text>
+    <text x="480" y="142" font-size="35" fill="#98ece2">Team · Inventory</text>
+    <g fill="#203552" stroke="#6184af" stroke-width="3">
+      <rect x="40" y="286" width="280" height="110" rx="19"/>
+      <rect x="340" y="286" width="280" height="110" rx="19"/>
+      <rect x="640" y="286" width="280" height="110" rx="19"/>
+    </g>
+    <g font-size="43" font-weight="bold"><text x="180" y="357">Kanto</text><text x="480" y="357">Hoenn</text><text x="780" y="357">Johto</text></g>
+    <text x="480" y="450" font-size="34" fill="#c7dbf7">Each region saves its own location and events</text>
+  </g>
+</svg>

@@ -1,0 +1,19 @@
+## What should a ferry ride change?
+
+In Grand Tour 1-2-3, a player can leave Kanto for Hoenn with the same team. When they return, the people they’ve met and the events they’ve completed in Kanto should still be there. The hard part is deciding which parts of a saved game travel with the player.
+
+### One trainer, three regions
+
+The browser engine runs in TypeScript and draws to a 240 × 160 canvas. The trainer’s team, inventory and money live in a shared part of the save. Each region keeps its own map position and story events. This separation matters because two regions can use the same numeric identifier for unrelated events.
+
+### A checkpoint that checked the wrong map
+
+During an automated playtest, the trainer took the ferry to Hoenn. The test saved the game, reloaded it and selected Continue. The check was reading the position stored for Kanto, even though the trainer was now in Hoenn.
+
+I changed the acceptance criteria to check the active region’s map, position and last healing location. The browser tests also compare the party before and after a reload. This lets me investigate a failed checkpoint without replaying the entire journey. Testing across all three regions is ongoing.
+
+### My role and the project’s origins
+
+I set the game rules, define test scenarios and review results. AI coding agents handle much of the TypeScript port and test implementation. The work builds on community research, including the pret contributors’ decompilations and the Pokémon Heart & Soul project’s Johto work.
+
+Grand Tour is an unofficial, non-commercial Pokémon fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, Creatures or The Pokémon Company. The game, source code and game assets remain private.

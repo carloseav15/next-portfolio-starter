@@ -8,7 +8,7 @@ export function ProjectVisual({ study }: { study: CaseStudyMetadata }) {
     return (
       <Image
         src={study.image}
-        alt={study.title + " product preview"}
+        alt={study.imageAlt ?? study.title + " product preview"}
         width={1280}
         height={800}
         className="aspect-[2/1] w-full object-cover object-top"
