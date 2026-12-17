@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import { AnalyticsScript } from "@/components/analytics/AnalyticsScript";
 import { DevelopmentBanner } from "@/components/layout/DevelopmentBanner";
 import { Footer } from "@/components/layout/Footer";
@@ -8,22 +8,24 @@ import { createAbsoluteUrl, siteConfig } from "@/lib/site";
 import { LEGACY_THEME_STORAGE_KEY, THEME_PREFERENCE_STORAGE_KEY } from "@/lib/theme";
 import "./globals.css";
 
-const inter = Inter({
+const inter = localFont({
+  src: "../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   variable: "--font-sans",
-  subsets: ["latin"],
+  weight: "100 900",
   display: "swap",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
+  src: "../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
   variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: "100 900",
   display: "swap",
 });
 
-const jetBrainsMono = JetBrains_Mono({
+const jetBrainsMono = localFont({
+  src: "../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+  weight: "100 800",
   display: "swap",
 });
 
