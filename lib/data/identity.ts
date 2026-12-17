@@ -30,7 +30,7 @@ export const profileIdentity: ProfileIdentity = {
   email: "carloseav15@gmail.com",
   website: "https://www.carlos-arancibia.com",
   summary:
-    "I build software for the people taking orders, collecting payments and dispatching technicians. I’ve spent 8+ years building web and mobile products in the U.S. and Latin America.",
+    "I’ve spent 8+ years building ordering, payment and dispatch software in the U.S. and Latin America. Since January 2026, I’ve used AI coding agents to build features and test how they work.",
   openTo: "Open to remote, hybrid and on-site software engineering roles.",
   languages: ["English (professional working)", "Spanish (native)"],
   coreStack: ["React", "Next.js", "TypeScript", "Kotlin", "Android", "SQL"],
@@ -55,7 +55,7 @@ export const profileMetrics: ProfileMetric[] = [
   {
     label: "Dashboard users",
     value: "20",
-    context: "Diaz Brothers",
+    context: "Diaz Brother's",
   },
   {
     label: "Daily B2B clients",

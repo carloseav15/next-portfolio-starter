@@ -51,10 +51,10 @@ export const caseStudies: CaseStudyMetadata[] = [
   },
   {
     slug: "diaz-brothers",
-    title: "Diaz Brothers",
+    title: "Diaz Brother's",
     audienceTier: "primary",
     tags: ["Next.js", "TypeScript", "Supabase", "Firestore"],
-    seoKeywords: ["Diaz Brothers", "field service software", "Florida"],
+    seoKeywords: ["Diaz Brother's", "field service software", "Florida"],
     date: "2025-09-01",
     timeline: experienceDates.diaz.label,
     summary:

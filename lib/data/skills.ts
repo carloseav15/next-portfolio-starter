@@ -6,12 +6,14 @@ export type SkillCategory = {
 export const technicalSkills: SkillCategory[] = [
   {
     category: "Languages",
-    skills: ["Kotlin", "Java", "Objective-C", "JavaScript", "TypeScript", "Dart", "SQL", "PHP"],
+    skills: ["Kotlin", "Swift", "Python", "Java", "Objective-C", "JavaScript", "TypeScript", "Dart", "SQL", "PHP"],
   },
   {
     category: "Frontend & Mobile",
     skills: [
       "Android (Kotlin/Java)",
+      "Jetpack Compose",
+      "SwiftUI",
       "iOS (Objective-C)",
       "Flutter",
       "React / Next.js",

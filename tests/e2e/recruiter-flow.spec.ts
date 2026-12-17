@@ -199,7 +199,10 @@ test("download both resumes and verify the engineering experience comes first", 
   for (const route of ["/resume/print", "/resume/print/mobile"]) {
     await page.goto(route);
     const text = await page.locator(".cv").innerText();
-    expect(text).toMatch(/Diaz Brothers[\s\S]+DIGICORP[\s\S]+V@COMM[\s\S]+Matchinmo[\s\S]+Nordstrom/);
+    expect(text).toContain("Co-Founder & CTO (Part-Time)");
+    expect(text).toContain("Engage Pulse");
+    expect(text).toContain("RFID");
+    expect(text).toMatch(/Diaz Brother's[\s\S]+DIGICORP[\s\S]+V@COMM[\s\S]+Matchinmo[\s\S]+Nordstrom/);
     expect(text).not.toMatch(/Playfit|Matchday|Unified-World|75%/i);
   }
 });

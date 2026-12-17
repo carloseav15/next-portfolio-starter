@@ -44,7 +44,7 @@ describe("profile source of truth", () => {
     const iglesia = careerTimeline.find((item) => item.company === "Tiempo de Cambio Operations Platform");
     const vcomm = careerTimeline.find((item) => item.company === "V@COMM");
     const digicorp = careerTimeline.find((item) => item.company === "DIGICORP LTDA");
-    const diaz = careerTimeline.find((item) => item.company === "Diaz Brothers Company LLC");
+    const diaz = careerTimeline.find((item) => item.company === "Diaz Brother's Company LLC");
 
     expect(datec?.period).toBe("Aug 2014 - Dec 2014");
     expect(tismart?.period).toBe("Jan 2015 - May 2016");

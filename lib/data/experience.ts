@@ -10,7 +10,7 @@ export type ExperienceItem = {
 
 export const careerTimeline: ExperienceItem[] = [
   {
-    company: "Diaz Brothers Company LLC",
+    company: "Diaz Brother's Company LLC",
     role: "Software Engineer",
     period: experienceDates.diaz.label,
     location: "Bonita Springs & Naples, FL",
@@ -34,7 +34,7 @@ export const careerTimeline: ExperienceItem[] = [
   },
   {
     company: "V@COMM",
-    role: "Co-Founder & Technical Advisor (Part-Time)",
+    role: "Co-Founder & CTO (Part-Time)",
     period: experienceDates.vcomm.label,
     location: "Bolivia",
     highlights: [
@@ -88,7 +88,8 @@ export const additionalExperience: ExperienceItem = {
   period: experienceDates.nordstrom.label,
   location: "Naples, FL",
   highlights: [
-    `Promoted from Logistics Processor (${experienceDates.nordstromLogistics.label}). Now responsible for inventory accuracy and stock reconciliation.`,
+    `Promoted from Logistics Processor (${experienceDates.nordstromLogistics.label}). Responsible for inventory reconciliation.`,
+    "Built Python scripts to compare weekly counts and prepare English and Spanish reports. Developed a SwiftUI app that I use with a handheld RFID reader to locate items.",
     "Recognized as Employee of the Month and received the Asset Protection Rackstar award.",
   ],
 };

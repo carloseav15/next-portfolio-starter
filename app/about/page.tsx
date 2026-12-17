@@ -64,6 +64,17 @@ export default function AboutPage() {
       <Section title="Independent project" density="compact" tone="muted">
         <ExperienceList jobs={[independentProject]} />
       </Section>
+      <Section title="Engage Pulse" eyebrow="Android · January 2026" density="compact">
+        <p className="max-w-[72ch]">
+          What happens to a news feed when the connection drops? I built{" "}
+          <a className="underline" href="https://github.com/carloseav15/engage-pulse">
+            Engage Pulse
+          </a>{" "}
+          to explore that question. It was my first Android project built with AI from start to finish. The Kotlin app
+          reads from a local Room database, so previously loaded stories remain visible while Paging 3 fetches updates.
+          Jetpack Compose displays the feed and saved items.
+        </p>
+      </Section>
       <Section title="Skills and education" density="compact">
         <div className="space-y-3">
           {technicalSkills.map((group) => (
@@ -78,6 +89,20 @@ export default function AboutPage() {
       </Section>
       <Section title="Additional experience" density="compact">
         <ExperienceList jobs={[additionalExperience]} />
+      </Section>
+      <Section title="Outside of engineering" density="compact" tone="muted">
+        <p className="max-w-[72ch]">
+          I enjoy revisiting classic video games and figuring out what makes them memorable. I run Bit &amp; Beyond,
+          where I write about games in{" "}
+          <a className="underline" href="https://www.instagram.com/bitandbeyond.en/">
+            English
+          </a>{" "}
+          and{" "}
+          <a className="underline" href="https://www.instagram.com/bitandbeyond.es/">
+            Spanish
+          </a>
+          .
+        </p>
       </Section>
     </>
   );

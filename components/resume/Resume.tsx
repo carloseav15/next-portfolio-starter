@@ -25,7 +25,7 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
       <div className="print-container cv text-sm leading-relaxed [overflow-wrap:anywhere] print:text-black">
         <h1 className="text-3xl font-bold">{person.fullName}</h1>
         <p className="text-lg font-semibold">
-          {mobile ? "Mobile Software Engineer" : "Senior Full-Stack Software Engineer"}
+          {mobile ? "Senior Mobile Software Engineer" : "Senior Full-Stack Software Engineer"}
         </p>
         <p>
           {person.location} · <a href={"mailto:" + person.email}>{person.email}</a> ·{" "}
@@ -39,14 +39,14 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
         <h2>Professional summary</h2>
         <p>
           {mobile
-            ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led Android and iOS work on DigiApp, with 10,000+ Android downloads. Built Android receipt printing and a Flutter wallet for payment workflows."
-            : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard used by all 20 team members in Florida."}
+            ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led Android and iOS work on DigiApp, with 10,000+ Android downloads. I’ve used AI coding agents since January 2026, starting with an offline-first Android feed."
+            : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard used by all 20 team members in Florida. I’ve used AI coding agents since January 2026."}
         </p>
         <h2>Technical skills</h2>
         <p>
           {mobile
-            ? "Kotlin, Java, Android, Objective-C, iOS, Dart, Flutter, Firebase, Google Play Console, App Store Connect, REST APIs, SQL, TypeScript, React, Next.js, Git, CI/CD"
-            : "TypeScript, JavaScript, React, Next.js, Node.js, PHP, REST APIs, PostgreSQL, SQL Server, Supabase, Firebase, Android, Kotlin, Flutter, GitHub Actions, Vitest, Playwright"}
+            ? "Kotlin, Jetpack Compose, Room, Java, Android, Swift, SwiftUI, Objective-C, iOS, Dart, Flutter, Firebase, Google Play Console, App Store Connect, REST APIs, SQL, TypeScript, React, Next.js, Git, CI/CD"
+            : "TypeScript, JavaScript, React, Next.js, Node.js, Python, PHP, REST APIs, PostgreSQL, SQL Server, Supabase, Firebase, Android, Kotlin, Flutter, GitHub Actions, Vitest, Playwright"}
         </p>
         <h2>Engineering experience</h2>
         <ExperienceList jobs={careerTimeline.slice(0, 3)} mobile={mobile} />
@@ -56,8 +56,15 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
           </p>
           <h2>Earlier experience</h2>
           <ExperienceList jobs={careerTimeline.slice(3)} />
-          <h2>Independent project</h2>
+          <h2>Independent projects</h2>
           <ExperienceList jobs={[independentProject]} />
+          <p className="mt-2">
+            <a className="font-bold underline" href="https://github.com/carloseav15/engage-pulse">
+              Engage Pulse
+            </a>{" "}
+            · Jan 2026 · Built my first Android project with AI from start to finish. Used Kotlin, Jetpack Compose, Room
+            and Paging 3 to keep cached news available offline.
+          </p>
           <h2>Education</h2>
           <p>
             {education.degree} · {education.institution} · {education.period}
