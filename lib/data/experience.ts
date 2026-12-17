@@ -6,68 +6,18 @@ export type ExperienceItem = {
   period: string;
   location: string;
   highlights: string[];
-  activeInProduction?: boolean;
-  statusNote?: string;
-  type?: "employment" | "personal";
-};
-
-export type ActivePlatformItem = {
-  name: string;
-  status: "Active in Production";
-  note: string;
 };
 
 export const careerTimeline: ExperienceItem[] = [
-  {
-    company: "Playfit",
-    role: "Creator (Public Side Project)",
-    period: experienceDates.playfit.label,
-    location: "Remote",
-    type: "personal",
-    highlights: [
-      "Public side project built to demonstrate AI-assisted product engineering end to end.",
-      "Architected a Next.js 16 (App Router) and React 19 monorepo application separating apps/web and @playfit/core.",
-      "Open-sourced the codebase (github.com/carloseav15/playfit) and structured the roadmap for native Android, iOS, and Flutter variants.",
-      "Engineered a real-time recommendation scoring engine for user game affinity and friction risk.",
-      "Implemented Supabase Row-Level Security (RLS) and PL/pgSQL database-level functions, eliminating exposed keys.",
-    ],
-  },
-  {
-    company: "Unified-World Web RPG (Private Repository)",
-    role: "Creator (Personal Project)",
-    period: experienceDates.gamePort.label,
-    location: "Remote",
-    type: "personal",
-    highlights: [
-      "Porting the decompiled C source of a classic Game Boy Advance RPG to TypeScript, running in the browser on a 240x160 Canvas.",
-      "Goal: the original series split its world across separate games, one region each; this project joins three regions into one continuous world with quality-of-life improvements.",
-      "Emulates the handheld's graphics hardware (PPU, VRAM, OAM, palettes, DMA, VBlank) and translates the decomp nearly line by line.",
-      "Built with AI coding agents under explicit project rules, batch-based porting, and generated progress inventories. Code available on request.",
-    ],
-  },
-  {
-    company: "Nordstrom Rack",
-    role: "Inventory Control Specialist",
-    period: experienceDates.nordstrom.label,
-    location: "Naples, FL",
-    highlights: [
-      "Promoted from Logistics Processor to Inventory Control Specialist within one year; non-technical role held while pursuing my next software engineering position.",
-      "Support inventory accuracy through data analysis and day-to-day coordination across store teams.",
-      "Recognized as Employee of the Month (Logistics Processor) and with the Asset Protection Rackstar award (Sep 2026).",
-    ],
-  },
   {
     company: "Diaz Brothers Company LLC",
     role: "Software Engineer",
     period: experienceDates.diaz.label,
     location: "Bonita Springs & Naples, FL",
-    activeInProduction: true,
-    statusNote: "Operational systems remain active",
     highlights: [
-      "Designed and built a real-time operational dashboard for logistical transparency and technician/vehicle dispatch tracking.",
-      "Created an internal service order logistics system with custom pricing logic, PDF invoice generation, and automated workflows.",
-      "Eliminated manual phone coordination between field teams and administration by establishing real-time scheduling tracking.",
-      "Redesigned the company website to improve engagement and showcase services.",
+      "Built a real-time dispatch dashboard for a 20-person team and 6 vehicles, replacing routine calls between the office and field technicians.",
+      "Developed a service order system that applied custom pricing rules and generated PDF invoices.",
+      "Used Next.js, TypeScript, Supabase and Firestore for web development and redesigned the company website.",
     ],
   },
   {
@@ -75,16 +25,11 @@ export const careerTimeline: ExperienceItem[] = [
     role: "Mobile & E-Commerce Systems Engineer",
     period: experienceDates.digicorp.label,
     location: "Bolivia / Peru / Chile",
-    activeInProduction: true,
-    statusNote: "Active in Production",
     highlights: [
-      "Main programmer for public Android & iOS applications (DigiApp), achieving 10,000+ public downloads and maintaining stability for 4+ years.",
-      "Designed and built the B2B e-commerce web platform from scratch in Vanilla JavaScript, HTML, CSS, and SQL Server.",
-      "Built backend REST APIs from scratch in PHP; engineered reverse-engineering flows on the legacy database due to a lack of documentation.",
-      "Developed Flutter mobile prototypes in fast-paced 1-month loops, heavily contributing to UI/UX design.",
-      "Integrated payment gateways and ERP systems into the customer order request process, cutting order time by 75% for clients and customer service.",
-      "Managed DigitalOcean (Linux) and Windows Server instances, and integrated Firebase services.",
-      "Supported a platform serving 3,000+ daily active B2B clients in Bolivia.",
+      "Replaced manual orders with online ordering for 3,000+ daily B2B clients in Bolivia. Integrated payment gateways and the existing ERP.",
+      "Built the storefront in vanilla JavaScript and mapped an undocumented SQL Server database to develop PHP REST APIs.",
+      "Led Android and iOS development for DigiApp, reaching 10,000+ Android downloads. Maintained mobile releases for over four years.",
+      "Prototyped new mobile flows in Flutter and managed Linux and Windows servers.",
     ],
   },
   {
@@ -92,13 +37,10 @@ export const careerTimeline: ExperienceItem[] = [
     role: "Co-Founder & Technical Advisor (Part-Time)",
     period: experienceDates.vcomm.label,
     location: "Bolivia",
-    activeInProduction: true,
-    statusNote: "Active in Production",
     highlights: [
-      "Developed 'Octopus' online payment and collection architecture, Android printing integration, and settlement logic.",
-      "Designed Android point-of-sale flows with thermal printer integrations and automated settlement logic.",
-      "Built a Flutter digital wallet app with OTP verification, SMS gateways, and Firebase integrations.",
-      "Automated commission and daily settlement calculations, eliminating manual reconciliation.",
+      "Built Octopus, a platform that handled about 1,000 utility payments a day across two credit unions.",
+      "Integrated thermal receipt printers with Android terminals and automated commissions and daily settlement.",
+      "Developed a Flutter wallet with SMS verification and Firebase.",
     ],
   },
   {
@@ -106,12 +48,8 @@ export const careerTimeline: ExperienceItem[] = [
     role: "Full-Stack Systems Developer",
     period: experienceDates.tiempoCambio.label,
     location: "Bolivia",
-    activeInProduction: true,
-    statusNote: "Active in Production",
     highlights: [
-      "Built daily registration and reporting systems used by 100+ active users.",
-      "Implemented geospatial branch coverage tools with geofencing.",
-      "Delivered role-based websites and internal dashboards.",
+      "Built registration and reporting tools for 100+ users, with role-based dashboards and geofencing for branch coverage. Maintained native Android and iOS clients.",
     ],
   },
   {
@@ -120,9 +58,7 @@ export const careerTimeline: ExperienceItem[] = [
     period: experienceDates.tismart.label,
     location: "Bolivia",
     highlights: [
-      "Integrated REST APIs for billing and inspection tracking (CRE electric cooperative).",
-      "Implemented UI updates for banking mobile apps (BancoSol, Banco BISA) and the official Datec mobile app.",
-      "Contributed to Agile development cycles and production maintenance.",
+      "Integrated billing and inspection APIs for an electric cooperative and updated Android interfaces for two banks.",
     ],
   },
   {
@@ -130,28 +66,27 @@ export const careerTimeline: ExperienceItem[] = [
     role: "IT Support / Data Center Operations",
     period: experienceDates.datec.label,
     location: "Bolivia",
-    highlights: [
-      "Supported early-stage D-Cloud monitoring systems.",
-      "Maintained secure infrastructure workflows, monitoring tools, and followed operational protocols.",
-      "Built a foundational discipline in reliability, incident management, and production operations.",
-    ],
+    highlights: ["Monitored cloud infrastructure and supported data center operations."],
   },
 ];
 
-export const activePlatformsInProduction: ActivePlatformItem[] = [
-  {
-    name: "Digicorp e-Commerce Platform",
-    status: "Active in Production",
-    note: "DigiApp ecosystem and digital channels continue in active business use.",
-  },
-  {
-    name: "Octopus Payments Platform",
-    status: "Active in Production",
-    note: "Launched in two credit cooperatives and currently processing about 1,000 service-collection operations per day.",
-  },
-  {
-    name: "Tiempo de Cambio Platform",
-    status: "Active in Production",
-    note: "Operational systems remain used in recurring organization workflows.",
-  },
-];
+export const independentProject: ExperienceItem = {
+  company: "Matchinmo",
+  role: "Independent developer",
+  period: experienceDates.matchinmo.label,
+  location: "Bolivia",
+  highlights: [
+    "Built a real estate platform in Next.js and TypeScript where buyers can search a map and contact agents without creating an account.",
+    "Implemented listing and client workflows with Supabase and PostgreSQL, separating public property details from private agent notes.",
+    "Tested role-based access and agent workflows in an isolated environment ahead of a pilot.",
+  ],
+};
+export const additionalExperience: ExperienceItem = {
+  company: "Nordstrom Rack",
+  role: "Inventory Control Specialist",
+  period: experienceDates.nordstrom.label,
+  location: "Naples, FL",
+  highlights: [
+    "Promoted from Logistics Processor within a year. Earned Employee of the Month and the Asset Protection Rackstar award.",
+  ],
+};

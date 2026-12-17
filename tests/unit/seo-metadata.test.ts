@@ -58,12 +58,12 @@ describe("SEO metadata and canonical surface", () => {
     const caseStudiesSource = readSource("app/case-studies/page.tsx");
     const resumeSource = readSource("app/resume/page.tsx");
 
-    expect(siteConfig.defaultTitle).toBe("Carlos Arancibia | Senior Product Engineer");
+    expect(siteConfig.defaultTitle).toBe("Carlos Arancibia | Senior Software Engineer");
     expect(homeSource).not.toContain('title: "Home"');
     expect(aboutSource).not.toContain('title: "About"');
     expect(caseStudiesSource).not.toContain('title: "Case Studies"');
     expect(resumeSource).not.toContain('title: "Resume"');
-    expect(aboutSource).toContain("About Carlos Arancibia | Senior Product Engineer");
+    expect(aboutSource).toContain("About Carlos Arancibia | Senior Software Engineer");
     expect(caseStudiesSource).toContain("Case Studies | Apps, Payments & Internal Tools | Carlos Arancibia");
     expect(resumeSource).toContain("Resume | Carlos Arancibia");
   });
@@ -91,7 +91,7 @@ describe("SEO metadata and canonical surface", () => {
     expect(caseStudiesSource).toContain('"DigiApp"');
     expect(caseStudiesSource).toContain('"service collections"');
     expect(caseStudiesSource).toContain('"internal systems"');
-    expect(caseStudiesSource).toContain('"Playfit"');
+    expect(caseStudiesSource).toContain('"Matchinmo"');
   });
 
   it("removes recruiter-first wording from public indexable surfaces", () => {

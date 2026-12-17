@@ -37,13 +37,6 @@ export const experienceDates = {
     endIso: "2024-06-01",
     isOngoing: false,
   },
-  gamePort: {
-    label: "Sep 2026 - Present",
-    startIso: "2026-09-01",
-    endIso: null,
-    isOngoing: true,
-    type: "personal",
-  },
   nordstrom: {
     label: "Sep 2025 - Present",
     startIso: "2025-09-01",
@@ -56,9 +49,9 @@ export const experienceDates = {
     endIso: "2025-09-01",
     isOngoing: false,
   },
-  playfit: {
-    label: "Latest Project",
-    startIso: "2025-11-01",
+  matchinmo: {
+    label: "Nov 2026 - Present",
+    startIso: "2026-11-30",
     endIso: null,
     isOngoing: true,
     type: "personal",

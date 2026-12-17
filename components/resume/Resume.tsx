@@ -1,0 +1,73 @@
+import { ExperienceList } from "./ExperienceList";
+import { PrintButton } from "./PrintButton";
+import {
+  additionalExperience,
+  careerTimeline,
+  education,
+  independentProject,
+  profileIdentity as person,
+  workAuthorization,
+  resumePdf,
+  mobilePdf,
+} from "@/lib/profile";
+import { ButtonLink } from "@/components/ui/Button";
+
+export function Resume({ mobile = false }: { mobile?: boolean }) {
+  const pdf = mobile ? mobilePdf : resumePdf;
+  return (
+    <div className="mx-auto max-w-[8.5in] p-4 sm:p-10 print:p-0">
+      <div className="no-print mb-6 flex flex-wrap gap-3">
+        <ButtonLink href={pdf} download prefetch={false}>
+          Download PDF
+        </ButtonLink>
+        <PrintButton />
+      </div>
+      <div className="print-container cv text-sm leading-relaxed [overflow-wrap:anywhere] print:text-black">
+        <h1 className="text-3xl font-bold">{person.fullName}</h1>
+        <p className="text-lg font-semibold">
+          {mobile ? "Mobile Software Engineer" : "Senior Full-Stack Software Engineer"}
+        </p>
+        <p>
+          {person.location} · <a href={"mailto:" + person.email}>{person.email}</a> ·{" "}
+          <a href={person.website}>carlos-arancibia.com</a>
+        </p>
+        <p>
+          <a href="https://linkedin.com/in/carancibiav">linkedin.com/in/carancibiav</a> ·{" "}
+          <a href="https://github.com/carloseav15">github.com/carloseav15</a>
+        </p>
+        <p>{workAuthorization}</p>
+        <h2>Professional summary</h2>
+        <p>
+          {mobile
+            ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led Android and iOS work on DigiApp, with 10,000+ Android downloads. Built Android receipt printing and a Flutter wallet for payment workflows."
+            : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard for a 20-person team in Florida."}
+        </p>
+        <h2>Technical skills</h2>
+        <p>
+          {mobile
+            ? "Kotlin, Java, Android, Objective-C, iOS, Dart, Flutter, Firebase, Google Play Console, App Store Connect, REST APIs, SQL, TypeScript, React, Next.js, Git, CI/CD"
+            : "TypeScript, JavaScript, React, Next.js, Node.js, PHP, REST APIs, PostgreSQL, SQL Server, Supabase, Firebase, Android, Kotlin, Flutter, GitHub Actions, Vitest, Playwright"}
+        </p>
+        <h2>Engineering experience</h2>
+        <ExperienceList jobs={careerTimeline.slice(0, 3)} mobile={mobile} />
+        <div className="print:break-before-page">
+          <p className="hidden border-b pb-2 font-semibold print:block">
+            {person.fullName} · {person.email}
+          </p>
+          <h2>Earlier experience</h2>
+          <ExperienceList jobs={careerTimeline.slice(3)} />
+          <h2>Independent project</h2>
+          <ExperienceList jobs={[independentProject]} />
+          <h2>Education</h2>
+          <p>
+            {education.degree} · {education.institution} · {education.period}
+          </p>
+          <h2>Languages</h2>
+          <p>{person.languages.join(" · ")}</p>
+          <h2>Additional experience</h2>
+          <ExperienceList jobs={[additionalExperience]} />
+        </div>
+      </div>
+    </div>
+  );
+}

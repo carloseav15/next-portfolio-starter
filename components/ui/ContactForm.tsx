@@ -88,7 +88,7 @@ export function ContactForm() {
           required
           rows={4}
           disabled={status === "sending"}
-          placeholder="Hi Carlos, we are looking for a Senior Product Engineer for our team..."
+          placeholder="Hi Carlos, we are looking for a Senior Software Engineer for our team..."
           className="w-full rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-1)] px-3.5 py-2 text-sm text-[var(--color-text)] placeholder-[var(--color-text-muted)]/50 focus:outline-none focus:ring-2 focus:ring-[var(--color-focus)] disabled:opacity-50 resize-y"
         />
       </div>

@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "prepare": "husky"
+    "prepare": "husky",
+    "resume": "npm run build && node scripts/resume.mjs"
   },
   "lint-staged": {
     "*.{ts,tsx,mjs}": [

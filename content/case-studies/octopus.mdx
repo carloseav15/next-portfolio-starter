@@ -1,33 +1,11 @@
-## Context
-Octopus was built at V@COMM to help credit unions run service collections with clear reconciliation and daily operational visibility.
+## At the counter
 
-The platform was deployed in two credit unions (El Progreso and San Martin) and supported telecom collection flows, including ENTEL recharges and postpaid payments.
+At V@COMM, I integrated services including ENTEL mobile top-ups and postpaid bills. I connected Android terminals to thermal printers so tellers could give each customer a paper receipt.
 
-## Problem
-Union operators needed a reliable way to process high-volume collections while keeping settlement, commissions, and daily reconciliation accurate.
+## At closing time
 
-Most workflows were fragmented across manual steps, which increased operational risk and delayed reporting.
+I automated commission calculations and daily settlement so staff could reconcile collections without calculating each commission by hand. The platform ran at El Progreso and San Martin credit unions.
 
-## Constraints
-- Flows had to work under real cash-collection pressure and long daily operation windows.
-- Service-payment integrations required OTP and SMS verification reliability.
-- Operators needed printable receipts directly from Android devices.
-- Commission and settlement logic had to be auditable by credit union teams.
+## Mobile wallet
 
-## Approach
-I led technical delivery across API integration, Android flows with printer support, and Flutter wallet capabilities.
-
-The system integrated third-party services, Firebase, and Twilio-backed messaging for verification and operational notifications.
-
-I also implemented settlement and commission rules so credit union teams could track daily collections and earnings without manual reconciliation.
-
-## Results
-- Approximately 1,000 daily service-collection operations in active production.
-- Deployment across two credit unions with recurring real-world usage.
-- Telecom payment and recharge support delivered through stable operational workflows.
-- Faster daily closeout through clearer commission and settlement calculation paths.
-
-## Learnings
-- Payment products succeed when reconciliation is treated as a product requirement, not a back-office add-on.
-- Receipt and verification reliability are trust-critical for operators and end users.
-- Clear operational ownership boundaries reduce failure points in high-volume daily collection environments.
+For the Flutter wallet, I integrated Firebase and SMS verification using Twilio. This gave customers a verification step on their own phones.

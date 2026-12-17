@@ -12,8 +12,8 @@
   --color-text: #0f172a;
   --color-text-soft: #334155;
   --color-text-muted: #3b4252;
-  --color-link: #0284c7;
-  --color-link-hover: #0369a1;
+  --color-link: #0369a1;
+  --color-link-hover: #075985;
   --color-focus: #38bdf8;
   --color-accent: #0f172a;
   --color-accent-strong: #020617;
@@ -541,5 +541,24 @@ a {
   @page {
     size: letter;
     margin: 0;
+  }
+}
+
+.cv h2 {
+  margin: 1.3em 0 0.55em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid var(--color-border-strong);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+@media print {
+  .cv {
+    font-size: 10.5pt;
+    line-height: 1.36;
+  }
+  .cv h2 {
+    color: #155469 !important;
+    border-color: #afc4cb;
   }
 }

@@ -1,0 +1,13 @@
+## One listing, two audiences
+
+A buyer can filter properties by location and transaction type, inspect the map and open a WhatsApp conversation. Bolivia’s housing market also includes *anticrético*, so the search supports it alongside sales and rentals.
+
+### What an agent sees
+
+The agent needs more than the public description. I built tools for managing listings, recording what clients are looking for and following up on potential matches. Private contact details and notes belong in the agent’s workspace.
+
+### Testing the boundary
+
+I used PostgreSQL access policies in Supabase and tested workflows with different roles in an isolated environment. A key check is whether a visitor can read a listing without gaining access to private information associated with it.
+
+The public search is live. The next step is to see how agents use the workflow during a pilot.

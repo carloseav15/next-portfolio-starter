@@ -13,12 +13,12 @@ async function expectMinHitArea(locator: Locator, minHeight = 44) {
 
 test("recruiter flow across home, case study, resume, and contact", async ({ page }) => {
   await page.goto("/");
-  await expect(page).toHaveTitle("Carlos Arancibia | Senior Product Engineer");
+  await expect(page).toHaveTitle("Carlos Arancibia | Senior Software Engineer");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.carlos-arancibia.com");
 
   await expect(
     page.getByRole("heading", {
-      name: /product engineer shipping/i,
+      name: /senior software engineer/i,
     }),
   ).toBeVisible();
 
@@ -29,16 +29,14 @@ test("recruiter flow across home, case study, resume, and contact", async ({ pag
 
   await expect(letsTalkLink).toBeVisible();
   await expect(headerResumeLink).toBeVisible();
-  await expect(headerResumeLink).toHaveAttribute("href", "/resume/print");
+  await expect(headerResumeLink).toHaveAttribute("href", "/resume");
   await expect(headerResumeLink).toHaveAttribute("target", "_blank");
 
-  await expect(page.locator("main")).toContainText(/10,000\+ downloads/i);
-  await expect(page.locator("main")).toContainText(/Daily users/i);
-  await expect(page.locator("main")).toContainText(/3,000\/day/i);
-  await expect(page.getByRole("heading", { name: /three products that show how i build/i })).toBeVisible();
-  await expect(
-    page.getByRole("heading", { name: /what a former executive said about working with me/i }),
-  ).toBeVisible();
+  await expect(page.locator("main")).toContainText(/10,000\+/i);
+  await expect(page.locator("main")).toContainText(/Daily B2B clients/i);
+  await expect(page.locator("main")).toContainText(/3,000\+/i);
+  await expect(page.getByRole("heading", { name: /software for daily operations/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /working with digicorp/i })).toBeVisible();
   expect(await page.content()).toContain('"@type":"WebSite"');
   await expect(page.locator("main")).toContainText(/samuel soliz adaos/i);
   await expect(page.getByRole("link", { name: /view full recommendation/i })).toHaveAttribute(
@@ -50,8 +48,8 @@ test("recruiter flow across home, case study, resume, and contact", async ({ pag
   await expectMinHitArea(page.locator("main a").filter({ hasText: /case study/i }));
 
   await page.goto("/about");
-  await expect(page).toHaveTitle("About Carlos Arancibia | Senior Product Engineer");
-  await expect(page.getByRole("heading", { name: /i started in infrastructure/i })).toBeVisible();
+  await expect(page).toHaveTitle("About Carlos Arancibia | Senior Software Engineer");
+  await expect(page.getByRole("heading", { name: /from android apps/i })).toBeVisible();
   await expect(page.locator("main")).toContainText(/aug 2014 - dec 2014/i);
   await expect(page.locator("main")).toContainText(/dec 2019 - jun 2024/i);
   await expect(page.locator("main")).not.toContainText(/scheduling conflicts|overlapped by design/i);
@@ -64,22 +62,18 @@ test("recruiter flow across home, case study, resume, and contact", async ({ pag
     "href",
     "https://www.carlos-arancibia.com/case-studies",
   );
-  await expect(page.locator("main")).toContainText(
-    /An organized selection of shipped apps, payment systems, and internal tools/i,
-  );
+  await expect(page.locator("main")).toContainText(/placing a wholesale order/i);
   await expect(page.locator("main")).toContainText(/additional product work/i);
-  await expect(page.locator("main")).toContainText(/ownership/i);
+  await expect(page.locator("main")).toContainText(/Matchinmo/i);
   expect(await page.content()).toContain('"@type":"CollectionPage"');
-  await expect(
-    page.getByRole("link", { name: /Read Digicorp DigiApp & Commerce Ownership case study/i }),
-  ).toBeVisible();
+  await expect(page.getByRole("link", { name: /Read Digicorp DigiApp & Commerce case study/i })).toBeVisible();
   await expectMinHitArea(page.locator("main a").filter({ hasText: /case study/i }));
 
-  await page.getByRole("link", { name: /Read Digicorp DigiApp & Commerce Ownership case study/i }).click();
+  await page.getByRole("link", { name: /Read Digicorp DigiApp & Commerce case study/i }).click();
   await expect(page).toHaveURL(/\/case-studies\/.+/);
-  await expect(page).toHaveTitle(/Digicorp DigiApp & Commerce Ownership \| Carlos Arancibia/);
+  await expect(page).toHaveTitle(/Digicorp DigiApp & Commerce \| Carlos Arancibia/);
   await expect(page.getByRole("heading", { name: /at a glance/i })).toBeVisible();
-  await expect(page.locator("main")).toContainText(/why this matters/i);
+  await expect(page.locator("main")).toContainText(/existing ERP/i);
   await expect(page.locator("main")).toContainText(/outcome/i);
   await expect(page.locator("main")).toContainText(/ownership/i);
   expect(await page.content()).toContain('"@type":"TechArticle"');
@@ -121,7 +115,7 @@ test("mobile header prioritizes Let's Talk and exposes secondary actions in hamb
   await expect(mobileNav.getByRole("link", { name: "Case Studies" })).toBeVisible();
 
   const resumeMobileLink = page.locator('header a[data-cta="resume-mobile"]').first();
-  await expect(resumeMobileLink).toHaveAttribute("href", "/resume/print");
+  await expect(resumeMobileLink).toHaveAttribute("href", "/resume");
   await expect(resumeMobileLink).toHaveAttribute("target", "_blank");
   await expect(page.locator('header button[aria-label^="Current theme:"]').last()).toBeVisible();
 
@@ -134,6 +128,7 @@ test("no horizontal overflow on key recruiter breakpoints", async ({ page }) => 
   test.setTimeout(180_000);
 
   const viewports = [
+    { width: 320, height: 690 },
     { width: 360, height: 740 },
     { width: 375, height: 667 },
     { width: 390, height: 844 },
@@ -143,13 +138,23 @@ test("no horizontal overflow on key recruiter breakpoints", async ({ page }) => 
     { width: 1440, height: 900 },
   ];
 
-  const routes = ["/", "/about", "/case-studies", "/resume"];
+  const routes = [
+    "/",
+    "/about",
+    "/case-studies",
+    "/resume",
+    "/resume/print",
+    "/resume/print/mobile",
+    ...["digicorp", "diaz-brothers", "matchinmo", "octopus", "tiempo-de-cambio"].map((s) => "/case-studies/" + s),
+  ];
 
   for (const viewport of viewports) {
     await page.setViewportSize(viewport);
 
     for (const route of routes) {
       await page.goto(route, { waitUntil: "domcontentloaded" });
+      await page.locator("main h1").waitFor();
+      await page.evaluate(() => document.fonts.ready);
       const hasOverflow = await page.evaluate(() => {
         const doc = document.documentElement;
         return doc.scrollWidth > doc.clientWidth;
@@ -175,4 +180,24 @@ test("theme selector works with keyboard interaction and keeps radiogroup semant
   await page.keyboard.press("Escape");
 
   await expect(themeButton).toBeFocused();
+});
+
+test("download both resumes and verify the engineering experience comes first", async ({ page }) => {
+  for (const [route, file] of [
+    ["/", "resume"],
+    ["/resume", "resume"],
+    ["/resume", "mobile"],
+  ]) {
+    await page.goto(route);
+    const link = page.locator('main a[download][href$="-' + file + '.pdf"]');
+    const [download] = await Promise.all([page.waitForEvent("download"), link.click()]);
+    expect(download.suggestedFilename()).toBe("carlos-arancibia-" + file + ".pdf");
+    expect(await download.failure()).toBeNull();
+  }
+  for (const route of ["/resume/print", "/resume/print/mobile"]) {
+    await page.goto(route);
+    const text = await page.locator(".cv").innerText();
+    expect(text).toMatch(/Diaz Brothers[\s\S]+DIGICORP[\s\S]+V@COMM[\s\S]+Matchinmo[\s\S]+Nordstrom/);
+    expect(text).not.toMatch(/Playfit|Matchday|Unified-World|75%/i);
+  }
 });

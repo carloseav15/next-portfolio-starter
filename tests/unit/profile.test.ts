@@ -2,10 +2,9 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
-  activePlatformsInProduction,
-  caseStudyHighlights,
+  independentProject,
+  additionalExperience,
   careerTimeline,
-  featuredWins,
   profileIdentity,
   profileMetrics,
   recommendations,
@@ -16,7 +15,7 @@ import { siteConfig } from "@/lib/site";
 
 describe("profile source of truth", () => {
   it("keeps hiring positioning explicit without sounding junior-targeted", () => {
-    expect(profileIdentity.roleLabel).toContain("Senior Product Engineer");
+    expect(profileIdentity.roleLabel).toContain("Senior Software Engineer");
     expect(profileIdentity.openTo).toContain("software engineering roles");
     expect(profileIdentity.openTo).not.toContain("I/II");
   });
@@ -24,13 +23,15 @@ describe("profile source of truth", () => {
   it("contains compact KPI strip metrics", () => {
     expect(profileMetrics).toHaveLength(4);
     expect(profileMetrics.map((metric) => metric.value)).toContain("10,000+");
-    expect(profileMetrics.map((metric) => metric.value)).toContain("3,000/day");
-    expect(profileMetrics.map((metric) => metric.value)).toContain("1,000/day");
+    expect(profileMetrics.map((metric) => metric.value)).toContain("3,000+");
+    expect(profileMetrics.map((metric) => metric.value)).toContain("~1,000");
     expect(profileMetrics.map((metric) => metric.value)).not.toContain("3 active");
   });
 
-  it("exports featured wins and recruiter quick facts", () => {
-    expect(featuredWins.map((item) => item.id)).toEqual(["digicorp", "octopus", "playfit"]);
+  it("separates engineering roles from independent work and retail", () => {
+    expect(careerTimeline[0]?.company).toContain("Diaz");
+    expect(independentProject.company).toBe("Matchinmo");
+    expect(additionalExperience.company).toBe("Nordstrom Rack");
     expect(recruiterQuickFacts.map((item) => item.label)).toEqual(["Availability", "Experience", "Preferred Roles"]);
   });
 
@@ -50,7 +51,7 @@ describe("profile source of truth", () => {
     expect(diaz?.period).toBe("Jul 2024 - Sep 2025");
     expect(careerTimeline.some((item) => item.company.includes("FEP"))).toBe(false);
     expect(careerTimeline.map((item) => item.period)).not.toContain("January 2019 - July 2024");
-    expect(diaz?.activeInProduction).toBe(true);
+    expect(diaz?.highlights.join(" ")).toContain("6 vehicles");
   });
 
   it("includes Vanilla JavaScript ecommerce proof", () => {
@@ -58,26 +59,18 @@ describe("profile source of truth", () => {
 
     expect(digicorp?.highlights.some((highlight) => highlight.toLowerCase().includes("vanilla javascript"))).toBe(true);
 
-    const digicorpHighlight = caseStudyHighlights.find((item) => item.slug === "digicorp");
-    expect(digicorpHighlight?.summary.toLowerCase()).toContain("vanilla javascript");
+    expect(digicorp?.highlights.join(" ")).toContain("3,000+");
   });
-
-  it("tracks three active platforms", () => {
-    expect(activePlatformsInProduction).toHaveLength(3);
-    expect(activePlatformsInProduction.map((item) => item.name)).toEqual(
-      expect.arrayContaining([
-        "Digicorp e-Commerce Platform",
-        "Octopus Payments Platform",
-        "Tiempo de Cambio Platform",
-      ]),
-    );
+  it("keeps retired projects out of the public collection", () => {
+    const studies = readFileSync("lib/caseStudies.ts", "utf8");
+    expect(studies).not.toMatch(/playfit|matchday|portfolio.mdx/i);
+    expect(studies).toContain("diaz-brothers");
+    expect(studies).toContain("matchinmo");
   });
-
-  it("keeps highlights aligned with shipping credibility", () => {
-    expect(caseStudyHighlights.some((item) => item.slug === "octopus")).toBe(true);
-    expect(caseStudyHighlights.every((item) => item.evidenceStatus === "verified")).toBe(true);
+  it("keeps the pilot separate from paid engineering work", () => {
+    expect(careerTimeline.map((job) => job.company)).not.toContain(independentProject.company);
+    expect(independentProject.highlights.join(" ")).toContain("pilot");
   });
-
   it("keeps verified public links resolvable", () => {
     expect(externalLinks.email.href?.startsWith("mailto:")).toBe(true);
     expect(externalLinks.linkedin.href?.startsWith("https://")).toBe(true);
@@ -117,7 +110,7 @@ describe("profile source of truth", () => {
     const previewSource = readFileSync(path.join(process.cwd(), "components/resume/ResumePreview.tsx"), "utf8");
 
     expect(siteConfig.developmentBanner.enabled).toBe(false);
-    expect(homeSource).toContain("View Resume");
+    expect(homeSource).toContain("Download Resume");
     expect(homeSource).toContain("View Case Studies");
     expect(homeSource).not.toContain("Portfolio in active development");
     expect(resumeSource).toContain("ResumePreview");

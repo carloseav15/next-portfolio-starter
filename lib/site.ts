@@ -13,13 +13,13 @@ export type PageSeoConfig = {
 export const siteConfig = {
   personName: "Carlos Arancibia",
   name: "Carlos Arancibia",
-  defaultTitle: "Carlos Arancibia | Senior Product Engineer",
+  defaultTitle: "Carlos Arancibia | Senior Software Engineer",
   url: "https://www.carlos-arancibia.com",
   roleLine: profileIdentity.roleLabel,
   description:
-    "Portfolio of Carlos Arancibia, a senior product engineer shipping secure transactional systems, dashboards, and mobile applications across LATAM and the U.S.",
+    "Portfolio of Carlos Arancibia, a senior software engineer shipping secure transactional systems, dashboards, and mobile applications across LATAM and the U.S.",
   seoSummary:
-    "Senior product engineer with B2B e-commerce platform ownership, payment integrations, and multi-product delivery across LATAM and the U.S.",
+    "Senior software engineer with B2B e-commerce platform ownership, payment integrations, and multi-product delivery across LATAM and the U.S.",
   defaultOgImagePath: "/images/og.webp",
   developmentBanner: {
     enabled: false,

@@ -1,290 +1,116 @@
-import type { ComponentType } from "react";
-import DigicorpCaseStudy from "@/content/case-studies/digicorp.mdx";
-import OctopusCaseStudy from "@/content/case-studies/octopus.mdx";
-import PlayfitCaseStudy from "@/content/case-studies/playfit.mdx";
-import TiempoDeCambioCaseStudy from "@/content/case-studies/tiempo-de-cambio.mdx";
-import PortfolioCaseStudy from "@/content/case-studies/portfolio.mdx";
+import Digicorp from "@/content/case-studies/digicorp.mdx";
+import Diaz from "@/content/case-studies/diaz-brothers.mdx";
+import Matchinmo from "@/content/case-studies/matchinmo.mdx";
+import Octopus from "@/content/case-studies/octopus.mdx";
+import Tiempo from "@/content/case-studies/tiempo-de-cambio.mdx";
 import { experienceDates } from "@/lib/experienceDates";
-import type { ProofStatus } from "@/lib/proof";
+import { externalLinks } from "@/lib/links";
 
-export type CaseStudySlug = "digicorp" | "octopus" | "tiempo-de-cambio" | "playfit" | "portfolio";
-
+export const caseStudyContentBySlug = {
+  digicorp: Digicorp,
+  "diaz-brothers": Diaz,
+  matchinmo: Matchinmo,
+  octopus: Octopus,
+  "tiempo-de-cambio": Tiempo,
+};
+export type CaseStudySlug = keyof typeof caseStudyContentBySlug;
 export type CaseStudyMetadata = {
-  title: string;
   slug: CaseStudySlug;
+  title: string;
   audienceTier: "primary" | "secondary";
   tags: string[];
   seoKeywords: string[];
   date: string;
   summary: string;
-  cardSummary: string;
-  readingTime: string;
-  role: string;
-  teamContext: string;
   timeline: string;
   primaryOutcome: string;
-  impactMetrics: string[];
-  cardHighlights: string[];
   ownershipLabel: string;
   whyItMatters: string;
-  stack: string[];
-  evidenceStatus: ProofStatus;
-  featuredOrder: number;
-  activeInProduction?: boolean;
-  featured?: boolean;
+  image?: string;
+  link?: { label: string; href: string };
 };
-
-type CaseStudyEntry = CaseStudyMetadata & {
-  Content: ComponentType;
-};
-
-const caseStudyEntries: CaseStudyEntry[] = [
+export const caseStudies: CaseStudyMetadata[] = [
   {
-    title: "Digicorp DigiApp & Commerce Ownership",
     slug: "digicorp",
+    title: "Digicorp DigiApp & Commerce",
     audienceTier: "primary",
-    tags: ["DigiApp", "Vanilla JavaScript", "Mobile Delivery", "Commerce"],
-    seoKeywords: ["DigiApp", "mobile app delivery", "Vanilla JavaScript ecommerce", "Google Play", "App Store"],
-    date: experienceDates.digicorp.endIso ?? experienceDates.digicorp.startIso,
-    summary:
-      "Public mobile app releases plus a custom B2B web commerce platform built and maintained inside a live commerce environment.",
-    cardSummary: "Public mobile app releases and custom B2B web commerce platform designed from scratch.",
-    readingTime: "6 min",
-    role: "Main programmer for Digicorp's DigiApp mobile applications and core B2B e-commerce web platform",
-    teamContext: "Worked inside Digicorp with product and operations teams",
+    tags: ["Android", "iOS", "JavaScript", "PHP", "SQL Server"],
+    seoKeywords: ["DigiApp", "B2B commerce", "Android"],
+    date: "2024-06-01",
     timeline: experienceDates.digicorp.label,
-    primaryOutcome: "10,000+ Android downloads and sustained production continuity",
-    impactMetrics: [
-      "10,000+ Android downloads",
-      "E-commerce web from scratch in Vanilla JavaScript",
-      "Platform remains active in production",
-    ],
-    cardHighlights: ["Vanilla JavaScript commerce platform", "Multi-country B2B deployment"],
-    ownershipLabel: "Owned mobile app releases (Android/iOS) and engineered the core B2B commerce platform.",
-    whyItMatters:
-      "This case shows public app shipping, long-term maintenance, and ownership across web and mobile in one business-critical product area.",
-    stack: ["Kotlin", "Java", "Vanilla JavaScript", "Flutter", "Firebase", "Play Console", "App Store Connect"],
-    evidenceStatus: "verified",
-    featuredOrder: 1,
-    activeInProduction: true,
-    featured: true,
-    Content: DigicorpCaseStudy,
+    summary:
+      "Customers used to call or email a sales rep to place an order. I built the web storefront and maintained the mobile apps that put ordering in their hands.",
+    primaryOutcome: "Replaced manual ordering with a B2B storefront serving 3,000+ daily clients in Bolivia.",
+    ownershipLabel: "Mobile releases, web storefront and API integrations",
+    whyItMatters: "B2B ordering and mobile commerce",
+    image: "/images/digicorp/card.webp",
+    link: { label: "DigiApp on Google Play", href: externalLinks.googlePlay.href! },
   },
   {
-    title: "Octopus Payments Platform - Cooperative Collections",
+    slug: "diaz-brothers",
+    title: "Diaz Brothers",
+    audienceTier: "primary",
+    tags: ["Next.js", "TypeScript", "Supabase", "Firestore"],
+    seoKeywords: ["Diaz Brothers", "field service software", "Florida"],
+    date: "2025-09-01",
+    timeline: experienceDates.diaz.label,
+    summary:
+      "In Southwest Florida, the office had to call technicians to check the schedule. I built a dashboard for dispatch and a service order system for billing.",
+    primaryOutcome:
+      "A team of 20 could coordinate 6 vehicles in real time and generate PDF invoices from service orders.",
+    ownershipLabel: "Dispatch dashboard, pricing rules and invoicing",
+    whyItMatters: "Field service in Florida",
+  },
+  {
+    slug: "matchinmo",
+    title: "Matchinmo",
+    audienceTier: "primary",
+    tags: ["Next.js", "TypeScript", "Supabase", "PostgreSQL"],
+    seoKeywords: ["Matchinmo", "property search", "real estate"],
+    date: "2026-12-16",
+    timeline: experienceDates.matchinmo.label,
+    summary:
+      "A property can be public while the agent’s notes and client history stay private. I’m building both sides of that workflow for real estate agents in Bolivia.",
+    primaryOutcome:
+      "Buyers can explore a map and contact an agent without signing up. The agent tools are being prepared for a pilot.",
+    ownershipLabel: "Independent project · Product design, frontend, database and access controls",
+    whyItMatters: "Real estate · Pilot preparation",
+    image: "/images/matchinmo/card.png",
+    link: { label: "Explore Matchinmo in Spanish", href: "https://matchinmo.com" },
+  },
+  {
     slug: "octopus",
+    title: "Octopus Payments",
     audienceTier: "primary",
-    tags: ["Payments", "Android + Flutter", "Integrations", "Cooperative Ops"],
-    seoKeywords: [
-      "payments platform",
-      "service collections",
-      "Android Flutter app",
-      "cooperative payments",
-      "settlement logic",
-    ],
-    date: experienceDates.vcomm.endIso ?? experienceDates.vcomm.startIso,
-    summary:
-      "Built and launched a payments platform handling utility collections, native printing integration, OTP verification, and automated settlement in credit union networks.",
-    cardSummary:
-      "Payments product handling utility collections, native printing, and automated settlement for credit unions.",
-    readingTime: "6 min",
-    role: "Co-Founder & Technical Lead owning architecture and implementation",
-    teamContext: "Three co-founders; I owned API, mobile, and operational workflow delivery end-to-end",
+    tags: ["Android", "Flutter", "Firebase", "PHP", "MySQL"],
+    seoKeywords: ["service collections", "payments", "credit unions"],
+    date: "2024-06-01",
     timeline: experienceDates.vcomm.label,
-    primaryOutcome: "About 1,000 daily service-collection operations in active cooperative contexts",
-    impactMetrics: [
-      "~1,000 service-collection operations per day",
-      "Launched in two credit cooperatives",
-      "Commission and settlement logic automated in production",
-    ],
-    cardHighlights: ["Android thermal print integration", "Automated commission & settlement logic"],
-    ownershipLabel:
-      "Owned payment collection architecture, mobile client flows (Android/Flutter), and daily settlement logic.",
-    whyItMatters:
-      "This case shows payment workflow design, third-party integrations, and product trust under real daily transaction volume.",
-    stack: ["Flutter", "Android", "Firebase", "PHP", "MySQL", "REST APIs", "Twilio SMS", "OTP Verification"],
-    evidenceStatus: "verified",
-    featuredOrder: 2,
-    activeInProduction: true,
-    featured: true,
-    Content: OctopusCaseStudy,
+    summary:
+      "A teller needs to hand over a receipt immediately. At closing time, the credit union needs to reconcile the same payment and its commission.",
+    primaryOutcome: "Two credit unions handled about 1,000 utility payments a day with automated settlement.",
+    ownershipLabel: "Payment APIs, Android printing and settlement at V@COMM",
+    whyItMatters: "Payments & reconciliation",
+    image: "/images/octopus/card.webp",
   },
   {
-    title: "Community Operations Platform - Iglesia Tiempo de Cambio",
     slug: "tiempo-de-cambio",
+    title: "Tiempo de Cambio",
     audienceTier: "secondary",
-    tags: ["Community Ops", "Role-based Systems", "Live Events", "Reporting"],
-    seoKeywords: [
-      "internal systems",
-      "role-based software",
-      "event operations",
-      "reporting workflows",
-      "community platform",
-    ],
-    date: experienceDates.tiempoCambio.endIso ?? experienceDates.tiempoCambio.startIso,
-    summary:
-      "Operational systems used daily by 100+ active users for registration, reporting, branch visibility, and recurring live events.",
-    cardSummary: "Role-based workflows that made daily execution and recurring events easier for non-technical teams.",
-    readingTime: "6 min",
-    role: "Engineer supporting digital platform initiatives",
-    teamContext: "Collaborated with leadership and operational teams across recurring workflows",
+    tags: ["PHP", "MySQL", "Android", "iOS", "Google Maps"],
+    seoKeywords: ["internal systems", "registration", "geofencing"],
+    date: "2019-12-01",
     timeline: experienceDates.tiempoCambio.label,
-    primaryOutcome: "Reliable daily operations for 100+ active users",
-    impactMetrics: ["100+ active users", "Live-event operational support", "Platform remains active in production"],
-    cardHighlights: ["100+ active users", "Role-based systems for recurring events"],
-    ownershipLabel: "Built and maintained registration, reporting, maps, and event-support flows.",
-    whyItMatters:
-      "This case shows I can simplify messy organization workflows and build software that non-technical teams can keep using.",
-    stack: ["JavaScript", "Google Maps APIs", "SQL", "PHP", "MySQL", "Android", "iOS", "Flutter"],
-    evidenceStatus: "verified",
-    featuredOrder: 5,
-    activeInProduction: true,
-    featured: false,
-    Content: TiempoDeCambioCaseStudy,
-  },
-  {
-    title: "Playfit Game Assistant",
-    slug: "playfit",
-    audienceTier: "primary",
-    tags: ["Playfit", "Next.js 16", "React 19", "Supabase", "Local-First"],
-    seoKeywords: [
-      "Playfit",
-      "Next.js 16 App Router",
-      "React 19 canary",
-      "IndexedDB local-first",
-      "Supabase Edge Functions",
-    ],
-    date: experienceDates.playfit.startIso,
     summary:
-      "A local-first video game recommendation engine resolving user sign-up barriers with local-first IndexedDB storage and serverless profile migrations. Open source codebase.",
-    cardSummary:
-      "Local-first recommendation engine resolving user sign-up barriers with IndexedDB state and serverless migrations. Open source codebase.",
-    readingTime: "7 min",
-    role: "Creator (Public Side Project)",
-    teamContext: "Public side project built to demonstrate AI-assisted product engineering",
-    timeline: experienceDates.playfit.label,
-    primaryOutcome: "Decoupled monorepo architecture, public codebase, and automated quality checks",
-    impactMetrics: [
-      "Open-source Next.js 16 monorepo (playfit)",
-      "Zero-Login onboarding with IndexedDB store",
-      "Supabase Edge Functions (Deno) atomic migrations",
-      "13+ automated test files (Vitest + Playwright)",
-    ],
-    cardHighlights: ["Zero-Login onboarding with IndexedDB", "Open source codebase on GitHub"],
-    ownershipLabel: "Architected local-first client state, Supabase database schemas, and edge API integrations.",
-    whyItMatters:
-      "This case showcases modern product engineering using local-first storage, Deno serverless edge APIs, strict database security, and solid automated testing.",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "Supabase",
-      "Deno Edge Functions",
-      "IndexedDB",
-      "Vitest",
-      "Playwright",
-      "Biome",
-    ],
-    evidenceStatus: "verified",
-    featuredOrder: 3,
-    activeInProduction: true,
-    featured: true,
-    Content: PlayfitCaseStudy,
-  },
-  {
-    title: "Next Portfolio Starter — Personal Portfolio",
-    slug: "portfolio",
-    audienceTier: "secondary",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS", "MDX", "Open Source"],
-    seoKeywords: [
-      "portfolio website",
-      "Next.js portfolio starter",
-      "MDX case studies",
-      "static export",
-      "developer portfolio template",
-    ],
-    date: "2026-06-23",
-    summary:
-      "Production portfolio at carlos-arancibia.com, structured as a reusable template with MDX case studies, static export, automated quality gates, and CI/CD. Open source codebase.",
-    cardSummary: "Reusable portfolio template powering carlos-arancibia.com. Next.js, MDX, tests, CI/CD.",
-    readingTime: "5 min",
-    role: "Creator (Personal Project)",
-    teamContext: "Independent open-source portfolio and starter template",
-    timeline: "Jun 2026",
-    primaryOutcome: "Live portfolio at carlos-arancibia.com with 31 automated tests and CI release gate",
-    impactMetrics: [
-      "5+ case studies with MDX + typed metadata",
-      "31 automated tests (Vitest + Playwright + a11y)",
-      "GitHub Actions release gate (lint, typecheck, test, build, e2e)",
-    ],
-    cardHighlights: ["Open source template on GitHub", "CI/CD with Firebase Hosting"],
-    ownershipLabel: "Designed architecture, content model, proof system, theme, tests, and CI/CD pipeline.",
-    whyItMatters:
-      "This case demonstrates end-to-end product engineering: from content modeling and design tokens to static export infrastructure and automated quality gates.",
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Tailwind CSS v4",
-      "MDX",
-      "Vitest",
-      "Playwright",
-      "Firebase Hosting",
-    ],
-    evidenceStatus: "verified",
-    featuredOrder: 6,
-    activeInProduction: true,
-    featured: false,
-    Content: PortfolioCaseStudy,
+      "Event staff and branch coordinators needed different views of the same registration data. I built tools for both groups.",
+    primaryOutcome: "More than 100 users worked with the registration and reporting tools.",
+    ownershipLabel: "Database design, mobile clients and dashboards",
+    whyItMatters: "Community operations",
   },
 ];
-
-const sortedCaseStudyEntries = [...caseStudyEntries].sort((left, right) => left.featuredOrder - right.featuredOrder);
-
-const toMetadata = (entry: CaseStudyEntry): CaseStudyMetadata => ({
-  title: entry.title,
-  slug: entry.slug,
-  audienceTier: entry.audienceTier,
-  tags: entry.tags,
-  seoKeywords: entry.seoKeywords,
-  date: entry.date,
-  summary: entry.summary,
-  cardSummary: entry.cardSummary,
-  readingTime: entry.readingTime,
-  role: entry.role,
-  teamContext: entry.teamContext,
-  timeline: entry.timeline,
-  primaryOutcome: entry.primaryOutcome,
-  impactMetrics: entry.impactMetrics,
-  cardHighlights: entry.cardHighlights,
-  ownershipLabel: entry.ownershipLabel,
-  whyItMatters: entry.whyItMatters,
-  stack: entry.stack,
-  evidenceStatus: entry.evidenceStatus,
-  featuredOrder: entry.featuredOrder,
-  ...(entry.activeInProduction !== undefined && { activeInProduction: entry.activeInProduction }),
-  ...(entry.featured !== undefined && { featured: entry.featured }),
-});
-
-export const caseStudies = sortedCaseStudyEntries.map(toMetadata);
-
-export const caseStudyContentBySlug = Object.fromEntries(
-  caseStudyEntries.map((entry) => [entry.slug, entry.Content]),
-) as Record<CaseStudySlug, ComponentType>;
-
-export const caseStudyMetadataBySlug = Object.fromEntries(
-  caseStudyEntries.map((entry) => [entry.slug, toMetadata(entry)]),
-) as Record<CaseStudySlug, CaseStudyMetadata>;
-
 export function isCaseStudySlug(value: string): value is CaseStudySlug {
-  return value in caseStudyMetadataBySlug;
+  return Object.hasOwn(caseStudyContentBySlug, value);
 }
-
 export function getCaseStudyBySlug(slug: string) {
-  if (!isCaseStudySlug(slug)) {
-    return null;
-  }
-
-  return caseStudyMetadataBySlug[slug];
+  return caseStudies.find((study) => study.slug === slug) ?? null;
 }

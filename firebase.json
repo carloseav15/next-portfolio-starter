@@ -13,6 +13,16 @@
         "source": "/contact",
         "destination": "/#contact-section",
         "type": 301
+      },
+      {
+        "source": "/case-studies/playfit",
+        "destination": "/case-studies",
+        "type": 301
+      },
+      {
+        "source": "/case-studies/portfolio",
+        "destination": "/case-studies",
+        "type": 301
       }
     ],
     "cleanUrls": true,

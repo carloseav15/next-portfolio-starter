@@ -25,7 +25,7 @@ export function MobileNavPanel({ panelId, onLinkClick }: MobileNavPanelProps) {
     <div
       id={panelId}
       aria-label="Mobile navigation"
-      className="mt-3 space-y-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-2)] p-3 shadow-[0_22px_40px_-28px_var(--color-shadow)] sm:hidden"
+      className="mt-3 space-y-2 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-2)] p-3 shadow-[0_22px_40px_-28px_var(--color-shadow)] lg:hidden"
     >
       <nav aria-label="Mobile primary" className="grid gap-1">
         {navLinks.map((link) => {
@@ -49,7 +49,7 @@ export function MobileNavPanel({ panelId, onLinkClick }: MobileNavPanelProps) {
       </nav>
 
       <ButtonLink
-        href="/resume/print"
+        href="/resume"
         target="_blank"
         rel="noopener noreferrer"
         variant="secondary"

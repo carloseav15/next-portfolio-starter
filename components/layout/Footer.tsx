@@ -30,12 +30,6 @@ export function Footer() {
                 </TextLink>
               );
             })}
-            <span className="text-[var(--color-border)] select-none" aria-hidden="true">
-              |
-            </span>
-            <TextLink href="/ui-kit" className="no-underline">
-              UI Kit
-            </TextLink>
           </div>
 
           <a

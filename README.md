@@ -1,6 +1,6 @@
 # Portfolio · Carlos Arancibia
 
-Senior product engineer portfolio built with Next.js App Router, TypeScript, Tailwind CSS, MDX case studies, static export, and automated quality checks.
+Senior software engineer portfolio built with Next.js App Router, TypeScript, Tailwind CSS, MDX case studies, static export, and automated quality checks.
 
 This repository powers [carlos-arancibia.com](https://www.carlos-arancibia.com). It is also structured as a reusable template — fork it, replace the profile and content data, and ship your own portfolio.
 
@@ -86,7 +86,7 @@ tests/               Unit, component, accessibility, and e2e tests
 3. Add or edit case-study metadata in `lib/caseStudies.ts`.
 4. Add case-study body content in `content/case-studies/*.mdx`.
 5. Replace images in `public/images/`.
-6. Replace the resume PDF in `public/resume/`.
+6. Run `npm run resume` to rebuild the site and both PDFs from the shared resume template. This requires Chrome or Playwright Chromium.
 7. Update `lib/site.ts` with your domain, default title, and SEO summary.
 
 ## Quality Gates

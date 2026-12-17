@@ -14,7 +14,7 @@ export const technicalSkills: SkillCategory[] = [
       "Android (Kotlin/Java)",
       "iOS (Objective-C)",
       "Flutter",
-      "React / Next.js 15/16",
+      "React / Next.js",
       "Tailwind CSS v4",
       "HTML",
       "CSS",
@@ -23,14 +23,7 @@ export const technicalSkills: SkillCategory[] = [
   },
   {
     category: "Backend & APIs",
-    skills: [
-      "REST APIs",
-      "Node.js",
-      "Firebase (Auth, Firestore)",
-      "Supabase (Postgres, Edge Functions)",
-      "SQL Server",
-      "MySQL",
-    ],
+    skills: ["REST APIs", "Node.js", "Firebase (Auth, Firestore)", "Supabase (PostgreSQL)", "SQL Server", "MySQL"],
   },
   {
     category: "Mobile Distribution",

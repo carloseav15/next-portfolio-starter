@@ -86,6 +86,7 @@ describe("design tokens", () => {
       4.5,
     );
     expect(contrastRatio(lightVars["--color-text"], lightVars["--color-bg"])).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio(lightVars["--color-link"], lightVars["--color-bg"])).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio(lightVars["--color-link-hover"], lightVars["--color-bg"])).toBeGreaterThanOrEqual(4.5);
 
     expect(contrastRatio(darkVars["--color-on-accent"], darkVars["--color-accent"])).toBeGreaterThanOrEqual(4.5);

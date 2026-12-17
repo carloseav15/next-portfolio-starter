@@ -93,15 +93,15 @@ export function Nav() {
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="focus-ring flex max-w-[9.5rem] items-center gap-2.5 truncate rounded-md text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text)] min-[380px]:max-w-[12rem] sm:max-w-none sm:text-sm"
+            className="focus-ring flex min-w-0 items-center gap-2.5 rounded-md text-xs font-semibold uppercase tracking-[0.08em] text-[var(--color-text)] sm:text-sm"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--color-accent)] font-outfit text-sm font-bold text-[var(--color-on-accent)] print:hidden">
               CA
             </span>
-            <span>Carlos Arancibia</span>
+            <span className="leading-tight">Carlos Arancibia</span>
           </Link>
 
-          <div className="ml-auto hidden items-center justify-end gap-1.5 sm:flex sm:gap-2">
+          <div className="ml-auto hidden items-center justify-end gap-1.5 lg:flex lg:gap-2">
             <nav aria-label="Primary" className="flex items-center justify-end gap-1">
               {navLinks.map((link) => {
                 const isActive = pathname === link.href || (link.href !== "/" && pathname.startsWith(`${link.href}/`));
@@ -123,7 +123,7 @@ export function Nav() {
             </nav>
 
             <ButtonLink
-              href="/resume/print"
+              href="/resume"
               target="_blank"
               rel="noopener noreferrer"
               variant="secondary"
@@ -142,7 +142,7 @@ export function Nav() {
             <ThemeToggle />
           </div>
 
-          <div className="ml-auto flex items-center gap-2 sm:hidden">
+          <div className="ml-auto flex items-center gap-2 lg:hidden">
             <ButtonLink
               href="/#contact-section"
               variant="primary"
