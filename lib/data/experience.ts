@@ -83,11 +83,12 @@ export const independentProject: ExperienceItem = {
   ],
 };
 export const additionalExperience: ExperienceItem = {
-  company: "Nordstrom Rack",
-  role: "Inventory Control Specialist",
+  company: "Nordstrom (Nordstrom Rack)",
+  role: "Inventory Control Specialist I",
   period: experienceDates.nordstrom.label,
   location: "Naples, FL",
   highlights: [
-    "Promoted from Logistics Processor within a year. Earned Employee of the Month and the Asset Protection Rackstar award.",
+    `Promoted from Logistics Processor (${experienceDates.nordstromLogistics.label}). Now responsible for inventory accuracy and stock reconciliation.`,
+    "Recognized as Employee of the Month and received the Asset Protection Rackstar award.",
   ],
 };

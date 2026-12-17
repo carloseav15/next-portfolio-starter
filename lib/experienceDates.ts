@@ -37,9 +37,15 @@ export const experienceDates = {
     endIso: "2024-06-01",
     isOngoing: false,
   },
+  nordstromLogistics: {
+    label: "Sep 2025 - Sep 2026",
+    startIso: "2025-09-05",
+    endIso: "2026-09-05",
+    isOngoing: false,
+  },
   nordstrom: {
-    label: "Sep 2025 - Present",
-    startIso: "2025-09-01",
+    label: "Sep 2026 - Present",
+    startIso: "2026-09-06",
     endIso: null,
     isOngoing: true,
   },

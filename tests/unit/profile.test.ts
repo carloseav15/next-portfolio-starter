@@ -31,7 +31,10 @@ describe("profile source of truth", () => {
   it("separates engineering roles from independent work and retail", () => {
     expect(careerTimeline[0]?.company).toContain("Diaz");
     expect(independentProject.company).toBe("Matchinmo");
-    expect(additionalExperience.company).toBe("Nordstrom Rack");
+    expect(additionalExperience.company).toBe("Nordstrom (Nordstrom Rack)");
+    expect(additionalExperience.role).toBe("Inventory Control Specialist I");
+    expect(additionalExperience.period).toBe("Sep 2026 - Present");
+    expect(additionalExperience.highlights.join(" ")).toContain("Logistics Processor (Sep 2025 - Sep 2026)");
     expect(recruiterQuickFacts.map((item) => item.label)).toEqual(["Availability", "Experience", "Preferred Roles"]);
   });
 
