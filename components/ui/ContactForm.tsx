@@ -1,10 +1,29 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { profileIdentity } from "@/lib/data/identity";
 import { Mail, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+
+  const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+  if (!accessKey) {
+    return (
+      <div className="space-y-3">
+        <p className="select-all font-semibold [overflow-wrap:anywhere]">{profileIdentity.email}</p>
+        <a
+          className="focus-ring flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--color-accent)] px-3 py-2 text-sm font-semibold text-[var(--color-on-accent)]"
+          href={`mailto:${profileIdentity.email}?subject=Software%20engineering%20opportunity`}
+        >
+          <Mail aria-hidden size={18} /> Open email draft
+        </a>
+        <p className="text-sm text-[var(--color-text-muted)]">
+          Opens your email app. You can also copy the address above.
+        </p>
+      </div>
+    );
+  }
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -20,7 +39,7 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
       });
 
-      if (!res.ok) throw new Error("Submit failed");
+      if (!res.ok || (await res.json()).success !== true) throw new Error("Submit failed");
 
       setStatus("success");
       form.reset();
@@ -31,7 +50,7 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      <input type="hidden" name="access_key" value={process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? ""} />
+      <input type="hidden" name="access_key" value={accessKey} />
       <input type="hidden" name="_subject" value="Portfolio Contact" />
 
       {status === "success" && (
