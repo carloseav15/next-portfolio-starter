@@ -40,7 +40,7 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
         <p>
           {mobile
             ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led Android and iOS work on DigiApp, with 10,000+ Android downloads. Built Android receipt printing and a Flutter wallet for payment workflows."
-            : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard for a 20-person team in Florida."}
+            : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard used by all 20 team members in Florida."}
         </p>
         <h2>Technical skills</h2>
         <p>

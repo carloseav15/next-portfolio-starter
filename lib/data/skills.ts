@@ -33,4 +33,8 @@ export const technicalSkills: SkillCategory[] = [
     category: "Tools & Quality",
     skills: ["Git", "CI/CD (GitHub Actions)", "Biome", "Vitest", "Playwright", "Agile"],
   },
+  {
+    category: "AI-assisted development",
+    skills: ["Coding agent coordination", "ChatGPT", "Claude", "Gemini", "Project documentation in Obsidian"],
+  },
 ];

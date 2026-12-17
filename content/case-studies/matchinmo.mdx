@@ -6,6 +6,10 @@ A buyer can filter properties by location and transaction type, inspect the map 
 
 The agent needs more than the public description. I built tools for managing listings, recording what clients are looking for and following up on potential matches. Private contact details and notes belong in the agent’s workspace.
 
+### How I work with AI coding agents
+
+I keep requirements and decisions in Obsidian. When I assign a task to a coding agent, I share the relevant notes, review the proposed changes and check the result against the original requirements. For example, a change to public search has to preserve the privacy of an agent’s client notes.
+
 ### Testing the boundary
 
 I used PostgreSQL access policies in Supabase and tested workflows with different roles in an isolated environment. A key check is whether a visitor can read a listing without gaining access to private information associated with it.

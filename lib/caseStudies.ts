@@ -57,7 +57,7 @@ export const caseStudies: CaseStudyMetadata[] = [
     summary:
       "In Southwest Florida, the office had to call technicians to check the schedule. I built a dashboard for dispatch and a service order system for billing.",
     primaryOutcome:
-      "A team of 20 could coordinate 6 vehicles in real time and generate PDF invoices from service orders.",
+      "All 20 team members used the real-time dashboard and digital forms. Dispatchers could track assignments across six vehicles.",
     ownershipLabel: "Dispatch dashboard, pricing rules and invoicing",
     whyItMatters: "Field service in Florida",
   },

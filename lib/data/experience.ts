@@ -15,7 +15,7 @@ export const careerTimeline: ExperienceItem[] = [
     period: experienceDates.diaz.label,
     location: "Bonita Springs & Naples, FL",
     highlights: [
-      "Built a real-time dispatch dashboard for a 20-person team and 6 vehicles, replacing routine calls between the office and field technicians.",
+      "Built a real-time dispatch dashboard and digital forms used by all 20 team members to coordinate field work.",
       "Developed a service order system that applied custom pricing rules and generated PDF invoices.",
       "Used Next.js, TypeScript, Supabase and Firestore for web development and redesigned the company website.",
     ],
@@ -78,6 +78,7 @@ export const independentProject: ExperienceItem = {
   highlights: [
     "Built a real estate platform in Next.js and TypeScript where buyers can search a map and contact agents without creating an account.",
     "Implemented listing and client workflows with Supabase and PostgreSQL, separating public property details from private agent notes.",
+    "Coordinated AI coding agents, kept project decisions in Obsidian and reviewed code changes against the requirements.",
     "Tested role-based access and agent workflows in an isolated environment ahead of a pilot.",
   ],
 };

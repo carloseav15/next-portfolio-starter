@@ -53,9 +53,9 @@ export const profileMetrics: ProfileMetric[] = [
     context: "Digicorp DigiApp",
   },
   {
-    label: "Team members",
+    label: "Dashboard users",
     value: "20",
-    context: "Diaz Brothers · 6 vehicles",
+    context: "Diaz Brothers",
   },
   {
     label: "Daily B2B clients",

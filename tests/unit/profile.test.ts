@@ -51,7 +51,7 @@ describe("profile source of truth", () => {
     expect(diaz?.period).toBe("Jul 2024 - Sep 2025");
     expect(careerTimeline.some((item) => item.company.includes("FEP"))).toBe(false);
     expect(careerTimeline.map((item) => item.period)).not.toContain("January 2019 - July 2024");
-    expect(diaz?.highlights.join(" ")).toContain("6 vehicles");
+    expect(diaz?.highlights.join(" ")).toContain("used by all 20 team members");
   });
 
   it("includes Vanilla JavaScript ecommerce proof", () => {

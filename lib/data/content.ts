@@ -31,7 +31,7 @@ export type Education = {
 
 export const aboutIntro: AboutIntro = {
   headline: "From Android apps in Bolivia to field service software in Florida",
-  body: "I’m Carlos, a bilingual software engineer based in Naples, Florida. I started in a data center in Bolivia and moved into Android development, first working on billing and banking apps.\n\nAt Digicorp I worked on both sides of an order, from the app a customer used to the database that recorded it. In Florida, I built tools that helped office staff coordinate with technicians on the road.\n\nToday I’m building Matchinmo for real estate agents in Bolivia. I use coding assistants for implementation and review the changes myself, including tests for what each user can see and do.",
+  body: "I’m Carlos, a bilingual software engineer based in Naples, Florida. I started in a data center in Bolivia and moved into Android development, first working on billing and banking apps.\n\nAt Digicorp I worked on both sides of an order, from the app a customer used to the database that recorded it. In Florida, I built tools that helped office staff coordinate with technicians on the road.\n\nToday I’m building Matchinmo for real estate agents in Bolivia. I coordinate AI coding agents and use ChatGPT, Claude and Gemini to plan and review work. I keep decisions in Obsidian so each agent starts with the same context. I review the code and test what each user can see and do.",
 };
 
 export const recommendations: RecommendationItem[] = [
