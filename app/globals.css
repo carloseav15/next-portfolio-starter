@@ -559,6 +559,7 @@ a {
     line-height: 1.36;
   }
   .cv h2 {
+    margin: 0.82em 0 0.36em;
     color: #155469 !important;
     border-color: #afc4cb;
   }

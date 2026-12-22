@@ -1,6 +1,24 @@
 import Image from "next/image";
 import { InventoryReplay } from "@/components/case-studies/InventoryReplay";
 
+## Watch the count in 52 seconds
+
+<video controls playsInline preload="none" width="1920" height="1080" poster="/video/inventory-iq.webp" aria-label="Inventory IQ demo with on-screen text and instrumental music" className="mt-5 aspect-video w-full rounded-2xl bg-[#09162d]">
+  <source src="/video/inventory-iq.mp4" type="video/mp4" />
+  <track kind="captions" src="/video/inventory-iq.vtt" srcLang="en" label="English" />
+</video>
+
+<details className="my-4 text-[var(--color-text-soft)]">
+  <summary className="cursor-pointer py-2 font-semibold">Video transcript</summary>
+
+  Instrumental music plays throughout. A simulated store expects ten patio chairs. The reader detects eight unique tags in 27 reads. A targeted search detects tag 08 three more times and tag 09 six times. Only tag 09 is new. Replaying the upload keeps the total at nine verified chairs across 36 reads.
+
+  The search queue shows one missing chair valued at $25. The assistant cites both scan sessions for January 19. A separate annual report covers five stores and 52 weeks. I checked all 260 weekly summaries against dbt using 2.6 million synthetic records.
+
+  In the AWS pilot, two Fargate runs produced identical reports in S3. A third tested logical recovery with RDS. Terraform removed the 22 managed resources. The final result shows ten expected, eight initially counted, nine verified and one missing.
+
+</details>
+
 ## How many chairs are actually here?
 
 A store expects ten chairs. Two are reserved for customers, so eight are available to sell. The first scan finds eight. Can the team stop looking?

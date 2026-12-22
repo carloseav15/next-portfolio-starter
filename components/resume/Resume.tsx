@@ -45,8 +45,8 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
         <h2>Technical skills</h2>
         <p>
           {mobile
-            ? "Kotlin, Jetpack Compose, Room, Java, Android, Swift, SwiftUI, Objective-C, iOS, Dart, Flutter, Firebase, Google Play Console, App Store Connect, REST APIs, SQL, TypeScript, React, Next.js, Git, CI/CD"
-            : "TypeScript, JavaScript, React, Next.js, Node.js, Python, PHP, REST APIs, PostgreSQL, SQL Server, Supabase, Firebase, Android, Kotlin, Flutter, GitHub Actions, Vitest, Playwright"}
+            ? "Kotlin, Jetpack Compose, Room, Java, Android, Swift, SwiftUI, Objective-C, iOS, Dart, Flutter, Firebase, Google Play Console, App Store Connect, REST APIs, PostgreSQL, Python, FastAPI, TypeScript, React, Next.js, Git, CI/CD"
+            : "TypeScript, JavaScript, React, Next.js, Node.js, Python, FastAPI, PHP, REST APIs, PostgreSQL, SQL Server, dbt, Supabase, Firebase, AWS (ECS, RDS, S3), Terraform, Docker, Android, Kotlin, Flutter, GitHub Actions, Vitest, Playwright"}
         </p>
         <h2>Engineering experience</h2>
         <ExperienceList jobs={careerTimeline.slice(0, 3)} mobile={mobile} />
@@ -57,6 +57,12 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
           <h2>Earlier experience</h2>
           <ExperienceList jobs={careerTimeline.slice(3)} />
           <h2>Independent projects</h2>
+          <p className="mb-3">
+            <strong>Inventory IQ</strong> · Dec 2026 ·{" "}
+            {mobile
+              ? "Built a SwiftUI RFID simulator that saves scans offline and syncs with FastAPI. Simulated lost acknowledgments and verified that retries kept the PostgreSQL count at nine unique items across 36 reads."
+              : "Built an RFID reconciliation dashboard with Next.js, FastAPI and PostgreSQL. Validated 2.6 million synthetic records with dbt and used Terraform to run a batch pilot on AWS Fargate with RDS and S3."}
+          </p>
           <ExperienceList jobs={[independentProject]} />
           <p className="mt-2">
             <a className="font-bold underline" href="https://github.com/carloseav15/engage-pulse">

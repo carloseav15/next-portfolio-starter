@@ -200,6 +200,7 @@ test("download both resumes and verify the engineering experience comes first", 
     await page.goto(route);
     const text = await page.locator(".cv").innerText();
     expect(text).toContain("Co-Founder & CTO (Part-Time)");
+    expect(text).toContain("Inventory IQ");
     expect(text).toContain("Engage Pulse");
     expect(text).toContain("RFID");
     expect(text).toMatch(/Diaz Brother's[\s\S]+DIGICORP[\s\S]+V@COMM[\s\S]+Matchinmo[\s\S]+Nordstrom/);

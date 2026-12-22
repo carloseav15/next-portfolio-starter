@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.970
+[Instrumental music]
+Inventory IQ · 36 RFID reads. How many chairs?
+
+00:00:05.000 --> 00:00:10.980
+Of ten expected chairs, the first scan
+finds eight unique tags across 27 reads.
+
+00:00:11.000 --> 00:00:16.980
+The search finds tag 08 again.
+Tag 09 is new.
+
+00:00:17.000 --> 00:00:22.980
+Nine chairs verified across 36 reads.
+Retrying the upload keeps the count at nine.
+
+00:00:23.000 --> 00:00:28.980
+The search queue shows one missing chair
+valued at $25.
+
+00:00:29.000 --> 00:00:34.980
+The assistant cites both RFID sessions
+for the selected week.
+
+00:00:35.000 --> 00:00:40.980
+All 260 weekly summaries matched dbt
+across 2.6 million synthetic records.
+
+00:00:41.000 --> 00:00:44.000
+Two AWS runs produced identical reports.
+A third tested logical recovery.
+
+00:00:44.000 --> 00:00:46.980
+Terraform removed 22 managed resources.
+
+00:00:47.000 --> 00:00:51.980
+Ten expected. Eight counted.
+Nine verified. One missing.
