@@ -77,7 +77,15 @@ export function CaseStudyArticle({ metadata, children, prevCaseStudy, nextCaseSt
             <ProjectVisual study={metadata} />
           </div>
         </div>
-        <div className="prose-case mt-8 max-w-[72ch]">{children}</div>
+        <div
+          className={
+            metadata.slug === "inventory-iq"
+              ? "prose-case mx-auto mt-8 max-w-[900px] [&>p]:max-w-[76ch]"
+              : "prose-case mt-8 max-w-[72ch]"
+          }
+        >
+          {children}
+        </div>
 
         {(prevCaseStudy || nextCaseStudy) && (
           <nav aria-label="Adjacent case studies" className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">

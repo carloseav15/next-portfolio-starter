@@ -1,3 +1,4 @@
+import InventoryIQ from "@/content/case-studies/inventory-iq.mdx";
 import GrandTour from "@/content/case-studies/grand-tour.mdx";
 import Digicorp from "@/content/case-studies/digicorp.mdx";
 import Diaz from "@/content/case-studies/diaz-brothers.mdx";
@@ -8,6 +9,7 @@ import { experienceDates } from "@/lib/experienceDates";
 import { externalLinks } from "@/lib/links";
 
 export const caseStudyContentBySlug = {
+  "inventory-iq": InventoryIQ,
   digicorp: Digicorp,
   "diaz-brothers": Diaz,
   matchinmo: Matchinmo,
@@ -95,6 +97,23 @@ export const caseStudies: CaseStudyMetadata[] = [
     ownershipLabel: "Payment APIs, Android printing and settlement at V@COMM",
     whyItMatters: "Payments & reconciliation",
     image: "/images/octopus/card.webp",
+  },
+  {
+    slug: "inventory-iq",
+    title: "Inventory IQ",
+    audienceTier: "secondary",
+    tags: ["SwiftUI", "FastAPI", "PostgreSQL", "Next.js", "dbt", "AWS"],
+    seoKeywords: ["RFID reconciliation", "Retail inventory", "Terraform", "Power BI"],
+    date: "2026-12-22",
+    timeline: "Independent project · December 2026 · Synthetic data",
+    summary:
+      "A reader picked up 36 signals from nine chairs. I built a system that counts each chair once and tells the store team which one to look for next.",
+    primaryOutcome:
+      "I tested 2.6 million weekly product records and verified that replaying an RFID session leaves the count unchanged.",
+    ownershipLabel: "Scanner simulation, reconciliation API, web dashboard, reporting and AWS pilot",
+    whyItMatters: "Independent project · Retail inventory",
+    image: "/images/inventory-iq/dashboard.webp",
+    imageAlt: "Inventory IQ dashboard showing weekly discrepancies and the search queue for a simulated store",
   },
   {
     slug: "tiempo-de-cambio",

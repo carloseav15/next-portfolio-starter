@@ -1,7 +1,8 @@
 import { Download, Quote } from "lucide-react";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { WorkGrid } from "@/components/case-studies/WorkGrid";
+import { getCaseStudyBySlug } from "@/lib/caseStudies";
+import { ProjectVisual, WorkGrid } from "@/components/case-studies/WorkGrid";
 import { ButtonLink } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
@@ -116,6 +117,19 @@ export default function HomePage() {
       </Container>
       <Section eyebrow="Selected work" title="Software for daily operations" density="compact" tone="muted">
         <WorkGrid />
+        <article className="mt-8 grid items-center overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] md:grid-cols-2">
+          <ProjectVisual study={getCaseStudyBySlug("inventory-iq")!} />
+          <div className="space-y-3 p-6">
+            <p className="editorial-kicker">Independent project · Retail inventory</p>
+            <h3 className="display-heading text-2xl">Inventory IQ</h3>
+            <p className="text-[var(--color-text-soft)]">
+              Follow 36 RFID reads from a simulated scanner to a search for one missing chair.
+            </p>
+            <ButtonLink href="/case-studies/inventory-iq" variant="secondary">
+              Explore Inventory IQ
+            </ButtonLink>
+          </div>
+        </article>
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-1)] p-6">
           <div>
             <p className="editorial-kicker">Independent project · Browser RPG</p>

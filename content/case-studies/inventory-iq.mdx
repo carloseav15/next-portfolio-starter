@@ -1,0 +1,37 @@
+import Image from "next/image";
+import { InventoryReplay } from "@/components/case-studies/InventoryReplay";
+
+## How many chairs are actually here?
+
+A store expects ten chairs. Two are reserved for customers, so eight are available to sell. The first scan finds eight. Can the team stop looking?
+
+**Two chairs are still missing.** A reservation changes what the store can sell. The chairs should still be on the floor. I built this walkthrough from two synthetic RFID files so you can replay the count, the search and a duplicate upload.
+
+<InventoryReplay />
+
+## How a scan becomes a search list
+
+I built a SwiftUI simulator that saves sessions offline and retries them when the connection returns. FastAPI checks each tag against the store’s catalog. PostgreSQL combines the full count and the targeted search by tag ID. That preserves earlier sightings even when the search covers only one aisle.
+
+<a href="/images/inventory-iq/architecture.svg" className="my-6 block">
+  <Image loading="eager" unoptimized src="/images/inventory-iq/architecture.svg" width={900} height={732} alt="Open the architecture diagram. FastAPI writes SwiftUI sessions to PostgreSQL. Store queries feed Next.js and dbt produces Power BI and HTML exports. A separate Fargate job connects RDS to S3." />
+</a>
+
+[Open the full-size diagram](/images/inventory-iq/architecture.svg)
+
+The Next.js dashboard and the English and Spanish assistant share the same store permissions. During testing, I found that the assistant could show a later count than the week on screen. I made both the answer and its supporting sessions follow the selected week unless the question specifies another date.
+
+## From one chair to five stores
+
+For the annual test I generated 10,000 products per store across five stores and 52 weeks. I compared all 260 weekly store summaries in the Power BI model and HTML report with the dbt results. Every row matched.
+
+<a href="/images/inventory-iq/analytics.webp" className="mt-6 block">
+  <Image loading="eager" src="/images/inventory-iq/analytics.webp" width={1340} height={900} className="rounded-xl" alt="Open the HTML weekly report showing 4,060 missing units across five synthetic stores on December 28." />
+</a>
+<small className="mt-3 block text-[var(--color-text-muted)]">HTML report with synthetic data. Gross exposure includes shortages and surpluses. Power BI Desktop validation is pending.</small>
+
+## What I tested on AWS
+
+I used Terraform to run a temporary batch job on ECS Fargate with a private RDS database. Two runs wrote the same result to S3. In a separate database on that instance, I removed the search readings and restored them from a logical backup. The missing count went from one to two and back to one.
+
+All three tasks exited successfully. Terraform then removed all 22 managed resources. The interactive example above runs entirely in your browser.

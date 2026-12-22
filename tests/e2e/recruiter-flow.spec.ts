@@ -145,7 +145,7 @@ test("no horizontal overflow on key recruiter breakpoints", async ({ page }) => 
     "/resume",
     "/resume/print",
     "/resume/print/mobile",
-    ...["digicorp", "diaz-brothers", "matchinmo", "octopus", "tiempo-de-cambio", "grand-tour"].map(
+    ...["digicorp", "diaz-brothers", "matchinmo", "octopus", "tiempo-de-cambio", "grand-tour", "inventory-iq"].map(
       (s) => "/case-studies/" + s,
     ),
   ];
