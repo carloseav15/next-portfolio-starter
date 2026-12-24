@@ -39,7 +39,7 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
         <h2>Professional summary</h2>
         <p>
           {mobile
-            ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led Android and iOS work on DigiApp, with 10,000+ Android downloads. I’ve used AI coding agents since January 2026, starting with an offline-first Android feed."
+            ? "Mobile engineer with 8+ years in software development across the U.S. and Latin America. Led development of DigiApp, a Flutter app for Android and iOS with 10,000+ Android downloads. I’ve used AI coding agents since January 2026, starting with an offline-first Android feed."
             : "Software engineer with 8+ years building web and mobile systems in the U.S. and Latin America. Delivered online ordering for 3,000+ daily B2B clients and built a dispatch dashboard used by all 20 team members in Florida. I’ve used AI coding agents since January 2026."}
         </p>
         <h2>Technical skills</h2>

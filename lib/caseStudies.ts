@@ -39,7 +39,7 @@ export const caseStudies: CaseStudyMetadata[] = [
     slug: "digicorp",
     title: "Digicorp DigiApp & Commerce",
     audienceTier: "primary",
-    tags: ["Android", "iOS", "JavaScript", "PHP", "SQL Server"],
+    tags: ["Flutter", "Android", "iOS", "JavaScript", "PHP", "SQL Server"],
     seoKeywords: ["DigiApp", "B2B commerce", "Android"],
     date: "2024-06-01",
     timeline: experienceDates.digicorp.label,

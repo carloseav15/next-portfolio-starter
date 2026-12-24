@@ -28,8 +28,8 @@ export const careerTimeline: ExperienceItem[] = [
     highlights: [
       "Replaced manual orders with online ordering for 3,000+ daily B2B clients in Bolivia. Integrated payment gateways and the existing ERP.",
       "Built the storefront in vanilla JavaScript and mapped an undocumented SQL Server database to develop PHP REST APIs.",
-      "Led Android and iOS development for DigiApp, reaching 10,000+ Android downloads. Maintained mobile releases for over four years.",
-      "Prototyped new mobile flows in Flutter and managed Linux and Windows servers.",
+      "Led development of DigiApp, the company's main app on Android and iOS, using Flutter and Dart with parts in Kotlin. Maintained releases for over four years and reached 10,000+ Android downloads.",
+      "Managed Linux and Windows servers.",
     ],
   },
   {
