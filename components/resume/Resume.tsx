@@ -58,7 +58,10 @@ export function Resume({ mobile = false }: { mobile?: boolean }) {
           <ExperienceList jobs={careerTimeline.slice(3)} />
           <h2>Independent projects</h2>
           <p className="mb-3">
-            <strong>Inventory IQ</strong> · Dec 2026 ·{" "}
+            <a className="font-bold underline" href="https://github.com/carloseav15/retail-inventory-intelligence">
+              Inventory IQ
+            </a>{" "}
+            · Dec 2026 ·{" "}
             {mobile
               ? "Built a SwiftUI RFID simulator that saves scans offline and syncs with FastAPI. Simulated lost acknowledgments and verified that retries kept the PostgreSQL count at nine unique items across 36 reads."
               : "Built an RFID reconciliation dashboard with Next.js, FastAPI and PostgreSQL. Validated 2.6 million synthetic records with dbt and used Terraform to run a batch pilot on AWS Fargate with RDS and S3."}

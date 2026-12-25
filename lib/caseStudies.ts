@@ -114,6 +114,7 @@ export const caseStudies: CaseStudyMetadata[] = [
     whyItMatters: "Independent project · Retail inventory",
     image: "/images/inventory-iq/dashboard.webp",
     imageAlt: "Inventory IQ dashboard showing weekly discrepancies and the search queue for a simulated store",
+    link: { label: "Source code on GitHub", href: "https://github.com/carloseav15/retail-inventory-intelligence" },
   },
   {
     slug: "tiempo-de-cambio",
